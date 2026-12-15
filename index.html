@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kerevo 個案備詢資料｜反方第四組</title>
+<style>
+:root{
+  --bg:#F7F4EE; --card:#FFFFFF; --ink:#2B2B2B; --muted:#6B6B6B; --line:#E2DCD0;
+  --red:#B3262E; --red-soft:#F6E3E4; --blue:#3A5273; --blue-soft:#E3EAF3;
+  --gray:#7A7A7A; --gold:#B7862B; --green:#3F7D4E;
+  --hi:#B3262E; --mid:#C98A1B; --lo:#3F7D4E;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC","Heiti TC",sans-serif;line-height:1.65;font-size:16px}
+h1,h2,h3{font-family:"Noto Serif TC","PMingLiU","Songti TC",serif;margin:.2em 0 .5em}
+header{background:var(--blue);color:#fff;padding:18px 28px 0}
+header h1{font-size:26px;margin:0}
+header .sub{opacity:.85;font-size:14px}
+header .ver{float:right;font-size:13px;opacity:.85;text-align:right}
+nav.tabs{display:flex;gap:4px;margin-top:14px;flex-wrap:wrap}
+nav.tabs button{border:0;background:rgba(255,255,255,.15);color:#fff;font-size:16px;padding:10px 20px;
+  border-radius:10px 10px 0 0;cursor:pointer;font-family:inherit}
+nav.tabs button.on{background:var(--bg);color:var(--blue);font-weight:700}
+main{max-width:1280px;margin:0 auto;padding:22px 24px 60px}
+section.tab{display:none} section.tab.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:0 0 18px}
+.lead{font-size:17px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+th{background:#EFEAE0;font-weight:700;white-space:nowrap}
+tr:hover td{background:#FBF9F4}
+.tag{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap}
+.t-red{background:var(--red)} .t-blue{background:var(--blue)} .t-gray{background:var(--gray)}
+.t-hi{background:var(--hi)} .t-mid{background:var(--mid)} .t-lo{background:var(--lo)}
+.t-est{background:#8C6D3F}
+mark{background:#FFE9A8;padding:0 2px}
+.big{font-family:"Noto Serif TC",serif;font-size:34px;color:var(--red);font-weight:700;line-height:1.1}
+.note{font-size:13px;color:var(--muted)}
+.src{font-size:12.5px;color:var(--muted)}
+.src a{color:var(--blue)}
+.kpi{border-left:5px solid var(--red);padding:6px 12px;background:#FCFAF6;border-radius:6px}
+.kpi.b{border-left-color:var(--blue)}
+.callout{border-radius:10px;padding:12px 16px;margin:10px 0}
+.callout.red{background:var(--red-soft);border-left:5px solid var(--red)}
+.callout.blue{background:var(--blue-soft);border-left:5px solid var(--blue)}
+.callout.gold{background:#FBF1DC;border-left:5px solid var(--gold)}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.subnav a{font-size:14px;color:var(--blue);background:#fff;border:1px solid var(--line);padding:4px 12px;border-radius:999px;text-decoration:none}
+.bar{height:14px;border-radius:3px;display:inline-block;vertical-align:middle}
+.sharerow{display:flex;align-items:center;gap:8px;margin:3px 0;font-size:14px}
+.sharerow .nm{width:120px;flex:none}
+.sharerow .val{width:56px;text-align:right;flex:none;font-weight:700}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+svg text{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;align-items:center;margin:6px 0 10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.filters label{margin-right:14px;font-size:14px;cursor:pointer}
+#detail{min-height:96px}
+.ev{cursor:pointer}
+.ev:hover circle,.ev.sel circle{stroke-width:4}
+.scen{border-top:6px solid var(--gray)}
+.scen.red{border-top-color:var(--red)} .scen.blue{border-top-color:var(--blue)}
+.scen h3{font-size:18px}
+ul.tight{margin:.3em 0;padding-left:1.3em} ul.tight li{margin:.15em 0}
+.footer{font-size:12.5px;color:var(--muted);text-align:center;margin-top:30px}
+@media print{nav.tabs{display:none} section.tab{display:block;page-break-before:always} header{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+  <div class="ver">v1.00｜修訂：2026-12-15 16:40（台灣時間）<br>可離線瀏覽・不需網路</div>
+  <h1>Kerevo 個案備詢資料</h1>
+  <div class="sub">期末報告組題二｜反方第四組（營運長吳國樑：婉拒 Corvane、守住利基型 DRAM）</div>
+  <nav class="tabs">
+    <button data-t="t1" class="on">① 記憶體世代與分析</button>
+    <button data-t="t2">② 各種記憶體比較與市占</button>
+    <button data-t="t3">③ 時間軸與未來預測</button>
+  </nav>
+</header>
+
+<main>
+<!-- ======================= TAB 1 ======================= -->
+<section class="tab on" id="t1">
+  <div class="subnav">
+    <a href="#g-ddr">DDR 世代</a><a href="#g-lp">LPDDR 世代</a><a href="#g-hbm">HBM 世代</a><a href="#g-node">製程世代 1X→1C</a><a href="#g-life">世代生命週期圖</a><a href="#g-ana">對 Kerevo 的分析</a>
+  </div>
+
+  <div class="card">
+    <h2>一句話先講清楚</h2>
+    <p class="lead">記憶體有兩種「世代」：<b>產品規格世代</b>（DDR3→DDR4→DDR5、HBM3E→HBM4）決定賣給誰；<b>製程世代</b>（1A、1B、1C）決定一片晶圓切出多少容量、成本多低。
+    Kerevo 的位置是：<mark>規格落後大廠一到兩代（主力 DDR4），製程停在 1A／1B、沒有 EUV</mark>。今年的暴利，來自大廠把舊世代「讓出來」。</p>
+    <div class="grid3">
+      <div class="kpi"><div class="big">42%</div>DDR4 占 Kerevo 2026 Q3 營收（個案表 1）</div>
+      <div class="kpi"><div class="big">1B</div>Kerevo 最後一個能做 DDR4 的製程世代（業務副總，個案）</div>
+      <div class="kpi b"><div class="big" style="color:var(--blue)">0 台</div>EUV 曝光機；1C＋EUV 是正方新廠的前提</div>
+    </div>
+  </div>
+
+  <div class="card" id="g-ddr">
+    <h2>DDR 系列（電腦、伺服器、網通、工業）</h2>
+    <table>
+      <tr><th>世代</th><th>規格發表／量產</th><th>單腳傳輸速率（約）</th><th>電壓</th><th>現況（2026 年底）</th><th>和 Kerevo 的關係</th></tr>
+      <tr><td><b>DDR3</b></td><td>2007 年起</td><td>800–2,133 MT/s</td><td>1.5V／1.35V</td><td>大廠早已退出，剩利基廠；網通、工業舊機種仍在用</td><td>「DDR3 與其他舊規格」占營收 12%</td></tr>
+      <tr><td><b>DDR4</b></td><td>JEDEC 2012；2014 年起普及</td><td>1,600–3,200 MT/s</td><td>1.2V</td><td><mark>三大廠停產</mark>：三星 2025/6 停止接單、SK 海力士 2026/4 最後出貨、美光 2026 Q1 最後出貨[27]；價格一度高於 DDR5[10]</td><td><b>主力 42%</b>；今年暴利來源</td></tr>
+      <tr><td><b>DDR5</b></td><td>JEDEC 2020；2021 年起上市</td><td>4,800–8,800 MT/s</td><td>1.1V（電源管理移到模組上）</td><td>伺服器、PC 主流；2026 Q1 伺服器 DDR5 64GB 模組每片晶圓營收已超過 HBM[16]</td><td>占 16%；客戶開始詢問低容量 DDR5</td></tr>
+      <tr><td><b>DDR6</b></td><td>規格制定中</td><td>—</td><td>—</td><td>尚未商用</td><td>Kerevo 沒有規劃</td></tr>
+    </table>
+    <p class="note">速率為 JEDEC 標準區間的概略值，實際產品分多個速度等級。方括號編號對應個案參考文獻（見本頁最下方）。</p>
+  </div>
+
+  <div class="card" id="g-lp">
+    <h2>LPDDR 系列（手機、筆電、車用、邊緣 AI）</h2>
+    <table>
+      <tr><th>世代</th><th>上市</th><th>單腳傳輸速率（約）</th><th>用途</th><th>和 Kerevo 的關係</th></tr>
+      <tr><td><b>LPDDR4／4X</b></td><td>2014／2017</td><td>3,200–4,266 MT/s</td><td>中低階手機、車用資訊娛樂、IoT、智慧音箱</td><td>占 24%；Halden 案當年換成的就是韓廠標準 LPDDR4X</td></tr>
+      <tr><td><b>LPDDR5／5X</b></td><td>2019／2021</td><td>6,400–10,700 MT/s</td><td>旗艦手機、AI PC、NVIDIA Grace 等伺服器 CPU</td><td>Kerevo 未量產</td></tr>
+      <tr><td><b>LPDDR6</b></td><td>JEDEC 2025 發表</td><td>10,667–14,400 MT/s</td><td>2026 年後的旗艦手機與 AI 裝置</td><td>Kerevo 未規劃</td></tr>
+    </table>
+    <p class="src">LPDDR6 速率：<a href="https://www.tomshardware.com/pc-components/dram/jedec-publishes-first-lpddr6-standard-new-interface-promises-double-the-effective-bandwidth-of-current-gen">Tom's Hardware，JEDEC publishes first LPDDR6 standard</a></p>
+  </div>
+
+  <div class="card" id="g-hbm">
+    <h2>HBM 系列（AI 加速器）</h2>
+    <p>HBM＝把多層 DRAM 晶片用矽穿孔（TSV）疊起來，底下一顆<b>基底晶片（base die）</b>，再和 GPU／AI 晶片封裝在一起。世代越新：層數越多、介面越寬、速度越快、良率越難做。</p>
+    <table>
+      <tr><th>世代</th><th>時間</th><th>介面寬度</th><th>每腳速率（約）</th><th>每顆頻寬（約）</th><th>堆疊層數</th><th>重點</th></tr>
+      <tr><td>HBM（第一代）</td><td>JEDEC 2013</td><td>1,024 bit</td><td>1 Gb/s</td><td>128 GB/s</td><td>4</td><td>Hynix 與 AMD 合作；早期銷售平平[22]</td></tr>
+      <tr><td>HBM2／2E</td><td>2016／2019</td><td>1,024 bit</td><td>2–3.6 Gb/s</td><td>256–460 GB/s</td><td>4–8</td><td>2019 年三星判斷 HBM 長不大、解散團隊[23]</td></tr>
+      <tr><td>HBM3</td><td>2022</td><td>1,024 bit</td><td>6.4 Gb/s</td><td>約 819 GB/s</td><td>8–12</td><td>NVIDIA H100 帶動；SK 海力士領先</td></tr>
+      <tr><td><b>HBM3E</b></td><td>2023–2024</td><td>1,024 bit</td><td>約 9.2–9.8 Gb/s</td><td>約 1.2 TB/s</td><td>8–12</td><td>2026 年降價，拖累 SK 海力士市占[11]</td></tr>
+      <tr><td><b>HBM4</b></td><td>JEDEC 2025（JESD238）；2026 量產</td><td><mark>2,048 bit</mark></td><td>最高 8 Gb/s</td><td>最高 2 TB/s</td><td>最高 16</td><td><mark>基底晶片改用邏輯製程</mark>（SK 海力士由台積電 12 奈米代工）[7]；三星最先通過驗證，SK 海力士延到 Q3[17]</td></tr>
+      <tr><td>HBM4E／客製化 HBM</td><td>預計 2027–2028</td><td>2,048 bit</td><td>更高</td><td>更高</td><td>16 以上</td><td>依客戶晶片改基底晶片（NVIDIA NVHBM、Amazon Trainium 4）[7]；TrendForce：客製化 2028 年起帶動需求[8]。<b>Corvane 要的就是「比 HBM4E 頻寬更高」的客製品</b></td></tr>
+    </table>
+    <p class="src">HBM4 規格：<a href="https://www.tomshardware.com/pc-components/ram/jedec-finalizes-hbm4-memory-standard-with-major-bandwidth-and-efficiency-upgrades">Tom's Hardware，JEDEC finalizes HBM4 memory standard</a>。HBM1–HBM3E 頻寬為業界常引用的概略值。</p>
+    <div class="callout gold"><b>備詢重點：</b>同樣容量，HBM 吃掉的晶圓約是標準 DRAM 的 <b>3 倍</b>[10]；長鑫 HBM3 8 層良率估計只有約 <b>25%</b>[25]；Kerevo 的 W2W 鍵合樣品 4 層良率 82%、<b>8 層只有 55%</b>，Corvane 要 2028 年送 8 層樣品（個案第五節）。</div>
+  </div>
+
+  <div class="card" id="g-node">
+    <h2>製程世代：1X → 1Y → 1Z → 1A → 1B → 1C</h2>
+    <p>這些都是「10 奈米級」DRAM 製程，越新的世代，一片晶圓切出的容量越多（個案名詞說明）。線寬是業界概略值，各廠定義不同。</p>
+    <table>
+      <tr><th>製程</th><th>約略線寬</th><th>大廠量產約</th><th>EUV</th><th>Kerevo</th></tr>
+      <tr><td>1X</td><td>約 18 nm</td><td>2016</td><td>不用</td><td>已淘汰</td></tr>
+      <tr><td>1Y</td><td>約 16–17 nm</td><td>2018</td><td>不用</td><td>已淘汰</td></tr>
+      <tr><td>1Z</td><td>約 15 nm</td><td>2019</td><td>三星開始試用</td><td>—</td></tr>
+      <tr><td><b>1A</b></td><td>約 14 nm</td><td>2021</td><td>三星、SK 海力士導入（美光不用）</td><td><b>現有</b>（無 EUV 版本）</td></tr>
+      <tr><td><b>1B</b></td><td>約 12–13 nm</td><td>2022–2023</td><td>多數大廠使用</td><td><b>現有</b>；反方方案「全廠轉 1B」</td></tr>
+      <tr><td><b>1C</b></td><td>約 11 nm</td><td>2024–2025</td><td><mark>必要</mark></td><td>正方新廠要「1C＋EUV」從零開始</td></tr>
+    </table>
+    <div class="callout blue"><b>反方用法：</b>1C＋EUV 對 Kerevo 是「新製程＋新設備＋新封裝（W2W 8 層）＋新客戶」四件事同時第一次做。營運長原話：「EUV 我們一台都沒有操作過。」三星那麼大，2024 年 5 月 HBM 都還沒過 NVIDIA 認證[24]。</div>
+  </div>
+
+  <div class="card" id="g-life">
+    <h2>世代生命週期圖（大廠 vs. 利基廠）</h2>
+    <p class="note">深色＝大廠主力期；淺色＝大廠退出後由利基廠接手的「長尾」。2027 年以後為推估（虛線框）。</p>
+    <div class="scroll"><svg id="lifeSvg" viewBox="0 0 1270 330" width="100%" style="min-width:900px"></svg></div>
+    <p class="src">DDR4 退出時程：個案 [27][28]；其餘年份為業界常見時程概略值。</p>
+  </div>
+
+  <div class="card" id="g-ana">
+    <h2>世代分析：對 Kerevo 代表什麼？</h2>
+    <div class="grid2">
+      <div>
+        <h3 style="color:var(--blue)">對反方有利（我們要講的）</h3>
+        <ul class="tight">
+          <li><b>世代交替＝利基廠的收割期。</b>大廠每次換世代就把舊規格讓出來；DDR4 停產反而讓價格飆漲，超過 DDR5[10]。</li>
+          <li><b>工業／車用的世代慢 5–10 年。</b>一台網通或工業設備賣十年、換料要重新驗證一到三年；工業與車用客戶平均往來 14 年，2023 年只少 18%。</li>
+          <li><b>大廠晶圓繼續流向 HBM。</b>HBM 占三大廠 DRAM 投片從 2025 底約 18% → 2027 底約 30%[16]，舊世代供給只會更緊。</li>
+          <li><b>不搶最新世代也能活：</b>南亞科 Q3 毛利率 85.7%[3]、華邦電 70.6%[30]，主力都是舊規格。</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="color:var(--red)">對反方不利（會被問的）</h3>
+        <ul class="tight">
+          <li><b>DDR4 終究會被淘汰：</b>Norvik 工程師已在評估改用 DDR5；業務副總說「1B 是最後一個做 DDR4 的世代」。</li>
+          <li><b>長鑫做得出舊世代：</b>2024 底 DDR4 報價只有韓廠一半[6]；電視大客戶 2027 年機種正在驗證長鑫 DDR4。</li>
+          <li><b>HBM 世代越往後越客製化：</b>基底晶片交給代工廠，記憶體廠比的是「誰最懂客戶的晶片」——這是正方說「後進者有機會」的理由。</li>
+        </ul>
+        <div class="callout blue"><b>建議回答：</b>反方不是不換世代，而是「<b>跟著客戶換</b>」：1B 同時做 DDR4 與低容量 DDR5，讓 Norvik 這類客戶換 DDR5 時仍留在 Kerevo；W2W 每年 30 億繼續研發，2029 年再決定要不要量產。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= TAB 2 ======================= -->
+<section class="tab" id="t2">
+  <div class="subnav"><a href="#m-tbl">總比較表</a><a href="#m-share">市占圖</a><a href="#m-tw">台灣廠商位置</a><a href="#m-ana">備詢重點</a></div>
+
+  <div class="card">
+    <h2>記憶體家族一覽</h2>
+    <p class="lead"><b>揮發性</b>（斷電資料消失、速度快）：DRAM 家族（DDR、LPDDR、GDDR、HBM）、SRAM。<b>非揮發性</b>（斷電資料保留）：NAND Flash、NOR Flash。
+    Kerevo 只做 DRAM 裡的<b>利基型</b>那一塊，全球 DRAM 營收市占約 <b>1%</b>（個案表 1）。</p>
+  </div>
+
+  <div class="card" id="m-tbl">
+    <h2>總比較表</h2>
+    <div class="scroll" style="border:0">
+    <table style="min-width:1050px">
+      <tr><th>種類</th><th>特性</th><th>主要應用</th><th>主要生產公司</th><th>市占（期間／出處）</th></tr>
+      <tr><td><b>標準型 DRAM</b><br><span class="note">DDR5、LPDDR5/5X</span></td>
+          <td>量大、規格新、以位元成本競爭；需要最新製程與 EUV</td>
+          <td>伺服器、PC、手機</td>
+          <td>三星、SK 海力士、美光；長鑫追趕</td>
+          <td>見下方 DRAM 市占（全體 DRAM 合計）</td></tr>
+      <tr><td><b>利基型 DRAM</b><br><span class="note">DDR3、DDR4、LPDDR4</span></td>
+          <td>舊規格、量小、產品壽命長；客戶重視「長期穩定供貨」與車規驗證，換料要 1–3 年</td>
+          <td>網通、工業電腦、車用、電視、IoT</td>
+          <td>南亞科、華邦電、長鑫；（Kerevo 屬此類）。三大廠 2025–26 退出 DDR4[27]</td>
+          <td>未查到可靠的利基型單獨市占。參考：南亞科 2026 Q2 DRAM 營收 26.1 億美元、華邦電 9.98 億美元[1]，換算約占全球 1.7%、0.6%</td></tr>
+      <tr><td><b>GDDR</b><br><span class="note">GDDR6、GDDR7</span></td>
+          <td>高速、窄介面、貼在顯卡板上；比 HBM 便宜但頻寬低</td>
+          <td>遊戲顯卡、部分推論加速卡</td>
+          <td>三星、SK 海力士、美光</td>
+          <td>未查到可靠的分項市占</td></tr>
+      <tr><td><b>HBM</b><br><span class="note">HBM3E、HBM4</span></td>
+          <td>多層堆疊、TSV、超寬介面；頻寬最高、最耗晶圓（約標準 DRAM 3 倍）[10]；良率門檻高</td>
+          <td>AI 訓練／推論 GPU 與 ASIC（NVIDIA、AMD、雲端自研晶片）</td>
+          <td>SK 海力士、三星、美光；長鑫研發 HBM3；南亞科、華邦電做「客製化高頻寬記憶體」（非 JEDEC 標準 HBM）[9][30]</td>
+          <td>2026 Q2：SK 海力士 50%、三星 33%（Counterpoint）[2]；美光約 17%（由 100% 扣除推算）</td></tr>
+      <tr><td><b>SRAM</b></td>
+          <td>最快、不需刷新，但每位元面積大、成本高</td>
+          <td>CPU／GPU 內部快取（內嵌在邏輯晶片）</td>
+          <td>多數內嵌於邏輯晶片，由台積電等晶圓代工製造；獨立型 SRAM 為小眾市場</td>
+          <td>不適用（以內嵌為主）</td></tr>
+      <tr><td><b>NAND Flash</b></td>
+          <td>非揮發、容量大、便宜；3D 堆疊 200 層以上</td>
+          <td>SSD、手機儲存、資料中心儲存</td>
+          <td>三星、SK 海力士（含 Solidigm）、鎧俠、美光、長江存儲、SanDisk</td>
+          <td>2026 Q3：三星 28%、SK 海力士 19%、鎧俠 15%、美光 14%、長江存儲 13%、SanDisk 11%（Counterpoint）</td></tr>
+      <tr><td><b>NOR Flash</b></td>
+          <td>非揮發、容量小、可直接執行程式碼、可靠度高</td>
+          <td>開機碼、車用 MCU、工控、網通、穿戴</td>
+          <td>華邦電、旺宏、兆易創新、英飛凌（原 Cypress）</td>
+          <td>華邦電 2019 年市占 22.8% 全球第一；2026/9 宣布以 11.2 億美元收購英飛凌 NOR 事業，合併後約 34%（預計 2027 下半年完成）</td></tr>
+    </table>
+    </div>
+    <p class="src">NAND：<a href="https://counterpointresearch.com/cn/insights/global-nand-memory-market-share">Counterpoint，Global NAND Memory Market Share（Q3 2026）</a>。NOR：自由時報 2020（ec.ltn.com.tw/article/breakingnews/3178410）、遠見 2026（gvm.com.tw/article/133087），見 Kerevo 查證出處表。</p>
+  </div>
+
+  <div class="card" id="m-share">
+    <h2>市占圖</h2>
+    <div class="grid2">
+      <div>
+        <h3>DRAM 營收市占（2026 Q2，TrendForce）[1]</h3>
+        <div id="shDram"></div>
+        <p class="note">全球 DRAM 營收約 1,547 億美元，季增 59.5%。南亞科、華邦電為依營收換算（26.1、9.98 億美元 ÷ 1,547 億美元）。長鑫是另一家機構 Counterpoint 的數字（Q2 10%、Q3 9%）[2][15]，兩家方法不同，不可直接相加。Q3 全球 DRAM 營收接近 2,000 億美元，三星 38% 居首[15]。</p>
+      </div>
+      <div>
+        <h3>HBM 營收市占（Counterpoint）[2]</h3>
+        <div id="shHbm"></div>
+        <p class="note">SK 海力士從 64% 降到 50%、三星從 15% 升到 33%。美光為推算值。</p>
+        <h3 style="margin-top:14px">DRAM 市占變化：一年內誰在動？（Counterpoint）[2]</h3>
+        <div id="shShift"></div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:8px">
+      <div>
+        <h3>NAND Flash 營收市占（2026 Q3，Counterpoint）</h3>
+        <div id="shNand"></div>
+      </div>
+      <div>
+        <h3>NOR Flash（華邦電，查證過的數字）</h3>
+        <div id="shNor"></div>
+        <p class="note">其他廠商的個別市占未查到可靠出處，所以不列。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="m-tw">
+    <h2>台灣與對手：誰在做什麼</h2>
+    <table>
+      <tr><th>公司</th><th>主力</th><th>2026 Q3 毛利率</th><th>往 AI 記憶體的動作</th><th>對 Kerevo 的意義</th></tr>
+      <tr><td>南亞科</td><td>DDR4、LPDDR4、DDR5（利基＋標準）</td><td>85.7%[3]</td><td>W2W 客製化高頻寬記憶體，已有小幅營收[9]；新廠總投資約 4,800 億、2027 資本支出超過 2,000 億[32]；私募 787 億，客戶閉鎖 3 年[9][33]</td><td>正方會說「南亞科也在做」；反方回：南亞科規模、現金、客戶入股都不同，且採<b>多客戶、不綁單一客戶</b></td></tr>
+      <tr><td>華邦電</td><td>DDR4、LPDDR4、NOR、NAND</td><td>70.6%[30]</td><td>CUBE 客製化記憶體預計 2027 量產；高雄廠擴產先談長約[30]</td><td>典型「利基＋長約」路線，反方的對照組</td></tr>
+      <tr><td>長鑫（CXMT）</td><td>DDR4→DDR5、LPDDR5</td><td>—</td><td>上市募 579 億人民幣，資金主要用在 DRAM 產線[4]；HBM3 研發；2030 產能加倍[34]</td><td>最大威脅：價格戰與消費性客戶流失；但部分工業客戶不用中國製記憶體[6]</td></tr>
+      <tr><td>三星／SK 海力士／美光</td><td>DDR5、HBM、LPDDR5X</td><td>—</td><td>HBM 投片比重 2027 底約 30%[16]；美光 2025/12 退出消費性記憶體[28]</td><td>大廠新產能留給 HBM 與伺服器，不太會回頭做 DDR4</td></tr>
+    </table>
+  </div>
+
+  <div class="card" id="m-ana">
+    <h2>備詢重點：被問到「HBM 這麼好賺，為什麼不做？」</h2>
+    <div class="grid2">
+      <div class="callout blue"><b>回答骨架（反方）</b>
+        <ol class="tight">
+          <li><b>HBM 不一定比較賺：</b>2026 Q1，HBM 每片晶圓營收已被伺服器 DDR5 64GB 模組超過[16]；SK 海力士 HBM 比重最高，市占反而從 39% 掉到 25%[2]。</li>
+          <li><b>門檻是規模與良率：</b>HBM 前三大合計近 100%；長鑫募了 579 億人民幣，HBM3 良率估計約 25%[25]。Kerevo 全球 DRAM 市占約 1%。</li>
+          <li><b>需求端在找替代：</b>GPU／ASIC 廠考慮減少每顆晶片的 HBM 容量[19]；NVIDIA 評估調降 Rubin Ultra 的 HBM 配置[20]；雲端業者自研晶片在考慮少用 HBM、長約加價格上限[21]。</li>
+          <li><b>我們守的市場不被搶：</b>工業／車用重視長期供貨與「非中國製」，大廠退出、長鑫進不去。</li>
+        </ol>
+      </div>
+      <div class="callout red"><b>正方可能的反擊與我們的回應</b>
+        <ul class="tight">
+          <li>「TrendForce 預估 2027 HBM 均價年增 121%」[19] → 同一份報告也說客戶在<b>減少搭載量</b>；均價漲不等於 Kerevo 拿得到，Kerevo 2029 年才開始出貨。</li>
+          <li>「客製化後比的是懂客戶」→ 懂客戶也要做得出來：8 層良率 55%、沒有 EUV 經驗；且只綁 Corvane 一家，3 年不能賣給對手。</li>
+          <li>「南亞科也做」→ 南亞科是<b>多家客戶入股</b>、供貨 3 年[33]，不是蓋一座專用廠給單一客戶。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= TAB 3 ======================= -->
+<section class="tab" id="t3">
+  <div class="card">
+    <h2>專題報告時間軸與重大節點</h2>
+    <div class="legend">
+      <span><svg width="46" height="10"><line x1="0" y1="5" x2="46" y2="5" stroke="#B3262E" stroke-width="4"/></svg>正方（策略長：接 Corvane）</span>
+      <span><svg width="46" height="10"><line x1="0" y1="5" x2="46" y2="5" stroke="#3A5273" stroke-width="4"/></svg>反方（營運長：守利基型 DRAM）</span>
+      <span><svg width="46" height="10"><line x1="0" y1="5" x2="46" y2="5" stroke="#7A7A7A" stroke-width="4"/></svg>產業／共同事件</span>
+      <span><svg width="46" height="10"><line x1="0" y1="5" x2="46" y2="5" stroke="#555" stroke-width="3"/></svg><b>實線＝已發生</b></span>
+      <span><svg width="46" height="10"><line x1="0" y1="5" x2="46" y2="5" stroke="#555" stroke-width="3" stroke-dasharray="7 5"/></svg><b>虛線＝尚未發生（預測）</b></span>
+      <span>預測點外框顏色＝風險等級：<span class="tag t-hi">高</span> <span class="tag t-mid">中</span> <span class="tag t-lo">低</span></span>
+    </div>
+    <div class="filters">
+      <label><input type="checkbox" data-lane="pro" checked> 正方</label>
+      <label><input type="checkbox" data-lane="ind" checked> 產業</label>
+      <label><input type="checkbox" data-lane="con" checked> 反方</label>
+      <label><input type="checkbox" id="onlyFuture"> 只看預測</label>
+    </div>
+    <h3>全景：1996 → 2033</h3>
+    <div class="scroll"><svg id="tlAll" width="2000" height="740"></svg></div>
+    <h3 style="margin-top:16px">放大：決策窗口 2026/10 → 2027/6</h3>
+    <div class="scroll"><svg id="tlZoom" width="1500" height="700"></svg></div>
+    <div class="card" id="detail" style="margin-top:12px;background:#FCFAF6"><span class="note">點時間軸上的任一圓點，這裡會顯示說明、出處與風險。</span></div>
+    <p class="note">「今天」＝2026-12-15（本組報告日）。已發生事件引自個案原文與查證出處表；預測事件中，有標出處的是機構預估或公司計畫，標「本組推估」的是我們的判斷，備詢時要講清楚。</p>
+  </div>
+
+  <div class="card">
+    <h2>可能的結果：四種情境</h2>
+    <p class="note">機率為本組推估，用來說明判斷邏輯，不是引用數據。</p>
+    <div class="grid2" id="scen"></div>
+  </div>
+
+  <div class="card">
+    <h2>未來預測事件與風險等級表</h2>
+    <div class="filters" style="margin-bottom:8px">
+      篩選：<label><input type="radio" name="rf" value="all" checked> 全部</label>
+      <label><input type="radio" name="rf" value="pro"> 簽約（正方）才會發生</label>
+      <label><input type="radio" name="rf" value="con"> 婉拒（反方）才會發生</label>
+      <label><input type="radio" name="rf" value="ind"> 兩邊都會遇到</label>
+    </div>
+    <div class="scroll" style="border:0"><table id="riskTbl" style="min-width:1050px"></table></div>
+    <p class="note">風險等級＝可能性 × 衝擊。高：可能動搖公司財務或方案前提；中：會讓目標延後或打折；低：可控。</p>
+  </div>
+
+  <div class="card">
+    <h2>反方的「改變主意」檢查點（回答執行長第四問）</h2>
+    <table>
+      <tr><th>觀察時間</th><th>指標</th><th>出現什麼，我們就重新考慮 AI 記憶體</th></tr>
+      <tr><td>每季</td><td>DDR4／LPDDR4 合約價、長鑫報價</td><td>連兩季合約價跌破 Norvik 長約下限（2026 Q4 價格的 0.5 倍）</td></tr>
+      <tr><td>2027 年底</td><td>長約覆蓋率、工業＋車用占比</td><td>長約覆蓋率低於 50%，或工業＋車用占比沒有提升到 30%</td></tr>
+      <tr><td>2027–2028</td><td>W2W 鍵合研發</td><td>8 層良率超過 80%，且有兩家以上客戶願意預付（不只一家）</td></tr>
+      <tr><td>2028</td><td>大廠新產能流向</td><td>三大廠新產能回頭做 DDR4／LPDDR4（目前跡象顯示留給 HBM 與伺服器）</td></tr>
+      <tr><td>2029</td><td>是否建 W2W 量產線</td><td>依上面三項決定；屆時 Corvane 的 Atlas 2 是否如期量產也看得到了</td></tr>
+    </table>
+  </div>
+</section>
+
+<div class="card" style="margin-top:10px">
+  <h3>參考文獻（編號同個案）</h3>
+  <ol class="src" style="columns:2;column-gap:28px;padding-left:20px" id="refs"></ol>
+  <p class="src">其他：Counterpoint NAND 市占（Q3 2026）；Tom's Hardware HBM4、LPDDR6 規格報導；NOR Flash 數字見本組「Kerevo 案例查證出處表」。</p>
+</div>
+<div class="footer">Kerevo 個案備詢資料｜反方第四組｜本頁所有圖表皆內嵌，可離線開啟</div>
+</main>
+
+<script>
+/* ---------- tabs ---------- */
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));
+  history.replaceState(null,'','#'+b.dataset.t); window.scrollTo(0,0);
+});
+if(['#t1','#t2','#t3'].includes(location.hash)){document.querySelector(`nav.tabs button[data-t="${location.hash.slice(1)}"]`).click();setTimeout(()=>window.scrollTo(0,0),0);}
+
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+
+/* ---------- lifecycle chart ---------- */
+(function(){
+  const s=document.getElementById('lifeSvg');const x0=150,x1=1080,y0=2006,y1=2032;
+  const X=y=>x0+(y-y0)/(y1-y0)*(x1-x0);
+  for(let y=2006;y<=2032;y+=2){el('line',{x1:X(y),x2:X(y),y1:30,y2:300,stroke:'#EEE'},s);el('text',{x:X(y),y:320,'text-anchor':'middle','font-size':12,fill:'#777'},s,y);}
+  const rows=[
+    ['DDR3',2007,2016,2026,false,'#7A7A7A'],
+    ['DDR4',2014,2026,2031,true,'#3A5273'],
+    ['DDR5',2021,2032,null,false,'#B3262E'],
+    ['LPDDR4/4X',2014,2022,2030,true,'#3A5273'],
+    ['LPDDR5/5X',2019,2032,null,false,'#B3262E'],
+    ['HBM3/3E',2022,2027,null,false,'#B7862B'],
+    ['HBM4/4E',2026,2032,null,false,'#B7862B'],
+  ];
+  rows.forEach((r,i)=>{const y=40+i*37;
+    el('text',{x:10,y:y+16,'font-size':14,'font-weight':700,fill:'#333'},s,r[0]);
+    const end=Math.min(r[2],2026.95);
+    el('rect',{x:X(r[1]),y:y,width:X(end)-X(r[1]),height:22,rx:4,fill:r[5]},s);
+    if(r[2]>2026.95) el('rect',{x:X(2026.95),y:y,width:X(r[2])-X(2026.95),height:22,rx:4,fill:r[5],opacity:.35,stroke:r[5],'stroke-dasharray':'5 4'},s);
+    if(r[3]){const a=Math.max(r[2],2026.95)===r[2]&&r[2]<=2026.95?r[2]:r[2];
+      const st=r[2], mid=Math.min(r[3],2026.95);
+      if(mid>st) el('rect',{x:X(st),y:y+4,width:X(mid)-X(st),height:14,rx:3,fill:r[5],opacity:.35},s);
+      el('rect',{x:X(Math.max(st,2026.95)),y:y+4,width:X(r[3])-X(Math.max(st,2026.95)),height:14,rx:3,fill:'none',stroke:r[5],'stroke-dasharray':'5 4'},s);
+      el('text',{x:X(r[3])+6,y:y+16,'font-size':12,fill:r[5]},s,r[4]?(r[0]==='DDR4'?'利基長尾（大廠 2025–26 停產後）':'利基長尾（Kerevo 所在）'):'');}
+  });
+  el('line',{x1:X(2026.95),x2:X(2026.95),y1:24,y2:302,stroke:'#B3262E','stroke-width':2,'stroke-dasharray':'4 3'},s);
+  el('text',{x:X(2026.95),y:20,'text-anchor':'middle','font-size':12,fill:'#B3262E','font-weight':700},s,'今天 2026/12');
+})();
+
+/* ---------- share bars ---------- */
+function bars(id,data,max){const d=document.getElementById(id);max=max||Math.max(...data.map(x=>x[1]));
+  d.innerHTML=data.map(([n,v,c,lab])=>`<div class="sharerow"><span class="nm">${n}</span><span class="bar" style="width:${Math.max(2,v/max*62)}%;background:${c}"></span><span class="val">${lab||v+'%'}</span></div>`).join('');}
+bars('shDram',[['三星',39.4,'#3A5273'],['SK 海力士',24.9,'#3A5273'],['美光',23.3,'#3A5273'],['南亞科',1.7,'#B3262E','≈1.7%'],['華邦電',0.6,'#B3262E','≈0.6%'],['Kerevo',1,'#B7862B','約 1%']],40);
+bars('shHbm',[['SK 海力士',50,'#B7862B'],['三星',33,'#B7862B'],['美光',17,'#D8BE8A','≈17%']],60);
+document.getElementById('shShift').innerHTML=`<table><tr><th>公司</th><th>2025 Q2</th><th>2026 Q2</th><th>變化</th></tr>
+<tr><td>SK 海力士</td><td>39%</td><td>25%</td><td style="color:#B3262E">▼14 點（HBM 比重最高、長約簽太早）[11]</td></tr>
+<tr><td>三星</td><td>33%</td><td>38%</td><td style="color:#3F7D4E">▲5 點</td></tr>
+<tr><td>長鑫</td><td>4%</td><td>10%</td><td style="color:#3F7D4E">▲6 點（Q3 回落至 9%）[15]</td></tr></table>`;
+bars('shNand',[['三星',28,'#7A7A7A'],['SK 海力士',19,'#7A7A7A'],['鎧俠',15,'#7A7A7A'],['美光',14,'#7A7A7A'],['長江存儲',13,'#7A7A7A'],['SanDisk',11,'#7A7A7A']],35);
+bars('shNor',[['華邦電 2019',22.8,'#3A5273'],['併英飛凌後',34,'#3A5273','≈34%']],40);
+
+/* ---------- timeline data ---------- */
+// lane: pro / con / ind ; st: done / fut ; risk: hi/mid/lo ; k: show label in panorama
+const EV=[
+ // shared / industry history
+ {d:'1996-06',lane:'ind',st:'done',k:1,t:'Kerevo 創立',x:'遠岳集團在台中成立，取得日本廠技術授權做 PC DRAM。',s:'個案第一節'},
+ {d:'2009-06',lane:'con',st:'done',k:1,t:'退出 PC 標準型、轉利基',x:'金融海嘯後連虧兩年，轉做網通、工業、車用、電視用利基型 DRAM——反方路線的起點。',s:'個案第一節'},
+ {d:'2016-06',lane:'con',st:'done',k:1,t:'改用自有製程',x:'不再依賴技術授權。',s:'個案第一節'},
+ {d:'2018-06',lane:'pro',st:'done',k:1,t:'Halden 客製 DRAM 投資 38 億',x:'客製化低功耗 DRAM，口頭承諾採購三年，建專用測試封裝線。和 Corvane 案同類型：為單一客戶建專用產能。',s:'個案第一節'},
+ {d:'2020-06',lane:'con',st:'done',k:1,t:'Halden 改版，認列損失 21 億',x:'客戶換成韓廠標準 LPDDR4X，專用線閒置。當時負責工廠的就是營運長吳國樑——反方的核心教訓。',s:'個案第一節'},
+ {d:'2022-06',lane:'pro',st:'done',k:0,t:'策略長蔡佳穎加入',x:'之前在美國記憶體大廠負責先進封裝。',s:'個案第四節'},
+ {d:'2023-01',lane:'ind',st:'done',k:1,t:'DRAM 跌價，連虧九季',x:'2023/3 DDR4 8Gb 約 1.5 美元，年減 52%[5]；Kerevo 2023 Q1 起連虧九季、裁員 8%；消費性營收 −55%，工業車用只 −18%。',s:'個案 [5]、第一節'},
+ {d:'2024-03',lane:'pro',st:'done',k:1,t:'W2W 鍵合研發啟動',x:'策略長團隊開始研發晶圓對晶圓鍵合；目前 4 層樣品良率 82%、8 層 55%。',s:'個案第四、五節'},
+ {d:'2025-06',lane:'ind',st:'done',k:1,t:'三星 DDR4 停止接單',x:'三大廠公布 DDR4 停產時程；後續 DDR4 價格反而飆漲、超過 DDR5。',s:'個案 [27][10]'},
+ {d:'2025-10',lane:'ind',st:'done',k:0,t:'南亞科轉虧為盈',x:'連虧 11 季後，2025 Q3 轉盈。',s:'個案 [13]'},
+ {d:'2025-12',lane:'ind',st:'done',k:1,t:'美光退出消費性記憶體',x:'結束 Crucial 品牌，供給集中給最大策略客戶。',s:'個案 [28]'},
+ {d:'2026-04',lane:'ind',st:'done',k:1,t:'SK 海力士 DDR4 最後出貨',x:'美光 2026 Q1 最後出貨；南亞科 4 月完成 787 億私募（客戶閉鎖 3 年）。',s:'個案 [27][9][33]'},
+ {d:'2026-07',lane:'ind',st:'done',k:1,t:'長鑫上市募 579 億人民幣',x:'資金主要用在 DRAM 製程與產線，沒有專門的 HBM 項目；2030 年產能加倍。',s:'個案 [4][34]'},
+ {d:'2026-08',lane:'ind',st:'done',k:0,t:'雲端業者考慮少用 HBM',x:'NVIDIA 評估調降 Rubin Ultra HBM 配置；部分長約加價格上限。',s:'個案 [20][21]'},
+ {d:'2026-09',lane:'ind',st:'done',k:1,t:'Q3：Kerevo 毛利率 82%',x:'Q2 全球 DRAM 營收 1,547 億美元（+59.5%）；Q3 接近 2,000 億美元。Kerevo 9 月底現金 1,250 億、無長期借款。TrendForce 9/29 上調 2027 HBM 均價 +121%。',s:'個案 [1][15][19]'},
+ {d:'2026-10-12',lane:'ind',st:'done',k:0,t:'南亞科 Q3 創紀錄、隔日跌 7%',x:'毛利率 85.7%，市場擔心長鑫擴產（2026 底月產能 30 萬片）。Kerevo 股價兩週跌 15%。',s:'個案 [3][35]'},
+ {d:'2026-11-06',lane:'pro',st:'done',k:1,t:'Corvane 寄來條件書',x:'5 年長約、預付 20 億美元、入股 5%、台南新廠第一期 1,900 億、月投片 2 萬片；不接受縮小規模；12/18 前簽。',s:'個案第四節'},
+ {d:'2026-11-15',lane:'con',st:'done',k:1,t:'Norvik 提出 DDR4 長約',x:'2027–2031，約占產能 12%，價格上限 1.1 倍、下限 0.5 倍，預付 3 億美元；不能用中國製記憶體。',s:'個案第四節'},
+ {d:'2026-11-25',lane:'ind',st:'done',k:0,t:'董事會授權執行長決定',x:'2027 資本支出上限 300 億，超過另提案。',s:'個案第一節'},
+ {d:'2026-11-27',lane:'ind',st:'done',k:0,t:'管理會議（正反交鋒）',x:'策略長、營運長、財務長、業務副總各自引用數字，結論不同。',s:'個案第五節'},
+ {d:'2026-11-30',lane:'ind',st:'done',k:0,t:'Corvane、Norvik 兩通電話',x:'Corvane 坦承也在和另一家談；Atlas 2 會不會延期「沒辦法保證」。Norvik：工程師已在評估改用 DDR5。',s:'個案第六節'},
+ {d:'2026-12-11',lane:'ind',st:'done',k:0,t:'正反雙方回答四問題',x:'簽不簽、三年資本支出、2028 後靠什麼賺錢、看到什麼會改變主意。',s:'個案第五節'},
+ {d:'2026-12-15',lane:'con',st:'done',k:0,t:'本組（反方）報告',x:'期末報告組題二。',s:'課程'},
+ // decision
+ {d:'2026-12-18',lane:'pro',st:'fut',risk:'hi',k:1,t:'簽下 Corvane 條件書',x:'正方路線起點。「取消」定義只有一行，延期兩年算不算取消沒寫；董事會觀察員看得到全部客戶產能分配。',s:'個案第四、五節'},
+ {d:'2026-12-18',lane:'con',st:'fut',risk:'mid',k:1,t:'婉拒 Corvane',x:'Corvane 轉向其他供應商；未來客製化記憶體的門可能關上（業務副總聽到的版本：Atlas 2 用標準 HBM4E，Atlas 3 再說）。',s:'個案第五、六節'},
+ {d:'2027-01',lane:'con',st:'fut',risk:'lo',k:1,t:'簽 Norvik 長約＋談 3–5 年長約',x:'目標：2027 年底七成產出有長約，價格設上下限。風險：2023 年曾被客戶要求重議長約；Norvik 退出條款還沒看到。',s:'營運長方案'},
+ {d:'2027-03',lane:'pro',st:'fut',risk:'mid',k:1,t:'Corvane 正式合約',x:'需送董事會；1,900 億超過資本支出上限 300 億，要另外提案。',s:'個案第四節'},
+ {d:'2027-04',lane:'pro',st:'fut',risk:'mid',k:0,t:'私募 300 億、預付 20 億美元入帳',x:'預付款是貨款、從日後貨款扣抵；Atlas 2 延期，錢就晚進來（財務長）。',s:'個案第五節'},
+ {d:'2027-06',lane:'pro',st:'fut',risk:'hi',k:1,t:'台南新廠動工、招募 1,200 人',x:'1C＋EUV＋堆疊產線。鍵合團隊三位主管已接到挖角邀約。本組推估：人才與 EUV 學習曲線是最大執行風險。',s:'策略長方案；本組推估'},
+ {d:'2027-06',lane:'con',st:'fut',risk:'lo',k:0,t:'台中廠轉 1B、加 0.8 萬片',x:'在現有廠房增加月投片到 4.4 萬片，增設車規測試線；2027–2029 投資 520 億。',s:'營運長方案'},
+ {d:'2027-06',lane:'ind',st:'fut',risk:'mid',k:1,t:'HBM 均價預估年增 121%',x:'TrendForce 2026/9 預估 2027 HBM 平均售價年增 121%；同報告指出客戶考慮減少搭載量。',s:'個案 [19]'},
+ {d:'2027-09',lane:'ind',st:'fut',risk:'mid',k:1,t:'新廠放量、華邦電 CUBE 量產',x:'TrendForce：多數新廠 2027 下半年放量、2028 才有明顯產出[14]；華邦電 CUBE 2027 量產[30]；三星目標 2027 HBM 出貨加倍[17]。',s:'個案 [14][17][30]'},
+ {d:'2027-12',lane:'con',st:'fut',risk:'mid',k:1,t:'長約覆蓋七成、工業車用 35% 進度',x:'檢查點：若長約覆蓋率不到五成，代表客戶不買單，要重新評估。',s:'營運長方案；本組推估'},
+ {d:'2027-12',lane:'ind',st:'fut',risk:'hi',k:0,t:'HBM 占大廠投片約 30%',x:'一般 DRAM 產能被擠得更緊（對反方有利）。',s:'個案 [16]'},
+ {d:'2028-03',lane:'con',st:'fut',risk:'hi',k:1,t:'消費性客戶轉向長鑫 DDR4',x:'電視大客戶 2027 機種正在驗證長鑫 DDR4；消費性占營收 27%。反方對策：主動降到 15% 以下。本組推估可能性高。',s:'個案第五節；本組推估'},
+ {d:'2028-06',lane:'pro',st:'fut',risk:'hi',k:1,t:'送 8 層客製記憶體樣品',x:'目前 8 層良率只有 55%；過不了驗證，Corvane 可轉向其他供應商。',s:'個案第五節'},
+ {d:'2028-06',lane:'ind',st:'fut',risk:'hi',k:1,t:'DDR4 價格回落？',x:'財務長假設 2028 DDR4 跌一半：正方會從淨現金變淨負債；反方估價格跌四成時毛利率仍約 35%。',s:'個案第四、五節'},
+ {d:'2028-12',lane:'pro',st:'fut',risk:'hi',k:1,t:'新廠投產／Atlas 2 量產',x:'Atlas 2 預計 2028 底量產；雲端業者自研晶片常延期（微軟 Maia 延至少半年[26]）。若延期，新廠空轉、預付款晚進來。',s:'個案第四節 [26]'},
+ {d:'2028-12',lane:'con',st:'fut',risk:'mid',k:1,t:'營收目標 1,700 億、毛利率 50–60%',x:'營運長估計；保留 700 億現金、股利發放率五成。',s:'營運長方案'},
+ {d:'2029-06',lane:'pro',st:'fut',risk:'mid',k:1,t:'決定第二期（兩期合計 3,600 億）',x:'Corvane 長約 2029–2033，前 3 年保證採購第一期產出 60%；3 年內不能賣給 Corvane 對手。',s:'策略長方案'},
+ {d:'2029-06',lane:'con',st:'fut',risk:'lo',k:1,t:'決定是否建 W2W 量產線',x:'每年 30 億研發不中斷；依當時良率與多客戶需求再決定（保留選擇權）。',s:'營運長方案'},
+ {d:'2030-06',lane:'pro',st:'fut',risk:'mid',k:1,t:'AI 記憶體營收 1,100 億',x:'策略長估計，毛利率 45–55%（成本加成、每年重議 40–55%）。',s:'策略長方案'},
+ {d:'2030-06',lane:'ind',st:'fut',risk:'mid',k:0,t:'長鑫產能加倍',x:'Counterpoint：長鑫計畫 2030 年把產能加倍。',s:'個案 [34]'},
+ {d:'2031-06',lane:'pro',st:'fut',risk:'mid',k:1,t:'AI 相關營收占四成',x:'策略長估計。',s:'策略長方案'},
+ {d:'2031-12',lane:'con',st:'fut',risk:'mid',k:1,t:'Norvik 長約到期／DDR4 尾聲',x:'Norvik 問「2031 年以前誰替我們做 DDR4」；之後需要 DDR5／新產品接棒。本組推估。',s:'個案第六節；本組推估'},
+ {d:'2033-12',lane:'pro',st:'fut',risk:'mid',k:1,t:'Corvane 長約結束',x:'2029–2033 五年長約到期，之後客戶是否續約、專用產能如何轉用是未知數。',s:'條件書'},
+];
+const COL={pro:'#B3262E',con:'#3A5273',ind:'#7A7A7A'};
+const LN={pro:'正方',con:'反方',ind:'產業／共同'};
+const RK={hi:['高','#B3262E'],mid:['中','#C98A1B'],lo:['低','#3F7D4E']};
+const TODAY=2026+(348/365);
+function dec(s){const p=s.split('-').map(Number);return p[0]+((p[1]||1)-1)/12+((p[2]||1)-1)/365;}
+EV.forEach((e,i)=>{e.v=dec(e.d);e.i=i;});
+
+function drawTL(svgId,scale,ticks,opts){
+  const s=document.getElementById(svgId); s.innerHTML='';
+  const W=+s.getAttribute('width'),H=+s.getAttribute('height');
+  const laneY=opts.laneY;
+  const show={pro:true,con:true,ind:true};document.querySelectorAll('.filters input[data-lane]').forEach(c=>show[c.dataset.lane]=c.checked);
+  const onlyF=document.getElementById('onlyFuture').checked;
+  // grid
+  ticks.forEach(([v,lab])=>{const x=scale(v);el('line',{x1:x,x2:x,y1:30,y2:H-30,stroke:'#EFEAE0'},s);el('text',{x:x,y:H-10,'text-anchor':'middle','font-size':12,fill:'#777'},s,lab);});
+  if(opts.skipZoom){const a=scaleAll(dec('2026-10')),b2=scaleAll(dec('2027-07'));el('rect',{x:a,y:30,width:b2-a,height:H-70,fill:'#FBF1DC',opacity:.7},s);el('text',{x:(a+b2)/2,y:H-36,'text-anchor':'middle','font-size':11.5,fill:'#B7862B'},s,'此區見下方放大圖');}
+  if(opts.breakX){el('text',{x:opts.breakX,y:H-30,'text-anchor':'middle','font-size':18,fill:'#999'},s,'≈');el('rect',{x:opts.breakX-3,y:30,width:6,height:H-70,fill:'#F7F4EE'},s);}
+  // lane labels & lines
+  const xmin=scale(opts.v0),xmax=scale(opts.v1),xt=Math.min(Math.max(scale(TODAY),xmin),xmax);
+  ['pro','ind','con'].forEach(l=>{if(!show[l])return;const y=laneY[l];
+    el('text',{x:8,y:y+5,'font-size':14,'font-weight':700,fill:COL[l]},s,LN[l]);
+    if(xt>xmin) el('line',{x1:xmin,x2:xt,y1:y,y2:y,stroke:COL[l],'stroke-width':5,'stroke-linecap':'round'},s);
+    if(xmax>xt) el('line',{x1:xt,x2:xmax,y1:y,y2:y,stroke:COL[l],'stroke-width':4,'stroke-dasharray':'10 7',opacity:.9},s);
+  });
+  // decision fork marker
+  // today
+  if(scale(TODAY)>=xmin&&scale(TODAY)<=xmax){el('line',{x1:xt,x2:xt,y1:28,y2:H-30,stroke:'#222','stroke-width':1.5,'stroke-dasharray':'3 3'},s);
+    el('text',{x:xt+4,y:24,'font-size':12.5,'font-weight':700,fill:'#222'},s,'今天 2026/12/15');}
+  // events with label placement
+  const evs=EV.filter(e=>show[e.lane]&&e.v>=opts.v0&&e.v<=opts.v1&&(opts.all||true)&&(!onlyF||e.st==='fut')&&(opts.labelAll||e.k||opts.zoom)&&!(opts.skipZoom&&e.v>=dec('2026-10')&&e.v<dec('2027-07')));
+  const allEv=EV.filter(e=>show[e.lane]&&e.v>=opts.v0&&e.v<=opts.v1&&(!onlyF||e.st==='fut'));
+  const levels={pro:[],con:[],ind:[]};
+  allEv.sort((a,b)=>a.v-b.v).forEach(e=>{
+    const x=scale(e.v),y=laneY[e.lane],dir=opts.dir[e.lane];
+    const g=el('g',{class:'ev','data-i':e.i},s);
+    const labeled=evs.includes(e);
+    if(labeled){
+      const w=e.t.length*12.5+10;let lv=0;const L=levels[e.lane];
+      while(L[lv]!==undefined&&L[lv]>x-4)lv++;
+      if(lv>=opts.maxLv){lv=opts.maxLv-1;}
+      L[lv]=(x+w>W-10)?x:x+w;
+      const ly=y+dir*(26+lv*opts.step);const nearEnd=x+w>W-10;
+      el('line',{x1:x,x2:x,y1:y,y2:dir<0?ly+4:ly-12,stroke:COL[e.lane],'stroke-width':1,opacity:.6,'stroke-dasharray':e.st==='fut'?'3 2':''},g);
+      const t=el('text',{x:nearEnd?x-3:x+3,'text-anchor':nearEnd?'end':'start',y:ly,'font-size':12.5,fill:e.st==='fut'?COL[e.lane]:'#222','font-weight':e.st==='fut'?400:600,'font-style':e.st==='fut'?'italic':'normal'},g,(e.st==='fut'?'◇ ':'')+e.t);
+    }
+    const r=e.st==='fut'?7:6.5;
+    el('circle',{cx:x,cy:y,r:r,fill:e.st==='fut'?'#fff':COL[e.lane],stroke:e.st==='fut'?(RK[e.risk]||['','#999'])[1]:'#fff','stroke-width':e.st==='fut'?3:2,'stroke-dasharray':''},g);
+    g.addEventListener('click',()=>showDetail(e));
+  });
+}
+function showDetail(e){
+  document.querySelectorAll('.ev').forEach(g=>g.classList.toggle('sel',+g.dataset.i===e.i));
+  const rk=e.risk?`<span class="tag t-${e.risk}">風險 ${RK[e.risk][0]}</span>`:'';
+  document.getElementById('detail').innerHTML=`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+   <span class="tag" style="background:${COL[e.lane]}">${LN[e.lane]}</span>
+   <span class="tag ${e.st==='fut'?'t-est':'t-gray'}">${e.st==='fut'?'尚未發生（預測／計畫）':'已發生'}</span>${rk}
+   <b style="font-size:17px">${e.d.replace(/-/g,'/')}｜${e.t}</b></div>
+   <p style="margin:.5em 0 .2em">${e.x}</p><div class="src">出處：${e.s}</div>`;
+}
+// panorama scale: 1996–2024 compressed, 2025–2034 expanded
+function scaleAll(v){if(v<2025)return 120+(v-1996)/(2025-1996)*520;return 680+(v-2025)/(2034-2025)*1280;}
+const tAll=[[1996,'1996'],[2000,'2000'],[2004,'2004'],[2009,'2009'],[2013,'2013'],[2016,'2016'],[2020,'2020'],[2023,'2023']];for(let y=2025;y<=2034;y++)tAll.push([y,String(y)]);
+function scaleZoom(v){return 120+(v-dec('2026-10'))/(dec('2027-07')-dec('2026-10'))*1340;}
+const tZ=[];['2026-10','2026-11','2026-12','2027-01','2027-02','2027-03','2027-04','2027-05','2027-06','2027-07'].forEach(m=>tZ.push([dec(m),m.replace('-','/')]));
+function redraw(){
+  drawTL('tlAll',scaleAll,tAll,{v0:1996,v1:2034,breakX:660,laneY:{pro:220,ind:430,con:500},dir:{pro:-1,ind:-1,con:1},step:22,maxLv:8,skipZoom:1});
+  drawTL('tlZoom',scaleZoom,tZ,{v0:dec('2026-10'),v1:dec('2027-07'),laneY:{pro:200,ind:420,con:490},dir:{pro:-1,ind:-1,con:1},step:24,maxLv:7,zoom:1});
+}
+document.querySelectorAll('.filters input').forEach(c=>c.addEventListener('change',redraw));
+redraw();
+
+/* ---------- scenarios ---------- */
+const SC=[
+ {c:'red',t:'情境 A｜簽約，一切順利',p:'約 20%',x:'8 層良率達標、Atlas 2 如期 2028 底量產、DDR4 價格沒崩。2030 AI 營收接近 1,100 億，Kerevo 換到新位置。',w:'前提要同時成立：良率、EUV 學習、客戶時程、利基不崩——四件事都要對。'},
+ {c:'red',t:'情境 B｜簽約，但 Atlas 2 延期或良率卡關',p:'約 35%',x:'新廠已花 1,900 億但沒有出貨；預付款晚進來；2028 DDR4 若跌一半，公司由淨現金轉淨負債（財務長）。重演 Halden 的放大版（38 億 → 1,900 億）。',w:'「延期」不等於「取消」，條件書沒寫清楚，Kerevo 求償無門。'},
+ {c:'blue',t:'情境 C｜婉拒，利基吃緊延續到 2028',p:'約 30%',x:'大廠產能留給 HBM／伺服器，華邦電說 2028 和 2027 一樣緊[31]；長約鎖住七成產出，2028 營收約 1,700 億，保留 700 億現金並發股利。',w:'代價：錯過 Corvane；鍵合團隊可能被挖角。'},
+ {c:'blue',t:'情境 D｜婉拒，但長鑫打價格戰、DDR4 提前退場',p:'約 15%',x:'消費性客戶流向長鑫、Norvik 提前改 DDR5。毛利率降到約 35%（價格跌四成情境），仍有 700 億現金緩衝，可在 2029 依 W2W 研發成果再出手。',w:'最壞情況仍有現金、沒有負債，保有第二次選擇的權利——這是反方最重要的論點。'},
+];
+document.getElementById('scen').innerHTML=SC.map(s=>`<div class="card scen ${s.c}" style="margin:0"><h3>${s.t} <span class="tag t-est">本組推估 ${s.p}</span></h3><p style="margin:.3em 0">${s.x}</p><p class="note" style="margin:0">⚠ ${s.w}</p></div>`).join('');
+
+/* ---------- risk table ---------- */
+const RISK=[
+ ['pro','Atlas 2 延期或取消','2028','中高','極大','hi','雲端自研晶片常延期（微軟 Maia 延至少半年）[26]；「取消」定義只有一行','Corvane 季度資本支出、AI 服務需求、Atlas 2 tape-out 進度'],
+ ['pro','8 層 W2W 樣品良率不達標','2028','高','大','hi','目前 8 層良率 55%；長鑫 HBM3 良率約 25%[25]','季度良率報告；4→8 層良率曲線'],
+ ['pro','1C＋EUV 新廠延遲投產','2028 底','中高','大','hi','Kerevo 沒有 EUV 經驗；需招 1,200 人','EUV 機台到貨、人才招募進度'],
+ ['pro','由淨現金轉淨負債','2028','中','極大','hi','財務長：DDR4 跌一半＋新廠未收入；台灣市占跌破 15% 難籌資[34]','淨負債比、聯貸條件'],
+ ['pro','排他條款與觀察員引發其他客戶疑慮','2027–2030','中','中','mid','3 年不能賣給 Corvane 對手；觀察員看得到全部客戶產能分配','大客戶續約率'],
+ ['pro','台中利基廠被邊緣化、Norvik 承諾做不到','2027–2029','中','中','mid','人和錢移到台南；Norvik 要求產能不減','台中廠投資額、長約交貨率'],
+ ['con','消費性客戶轉向長鑫','2027–2028','高','中','mid','電視大客戶 2027 機種在驗證長鑫 DDR4；消費性占 27%','消費性客戶下單量、長鑫報價'],
+ ['con','DDR4 被 DDR5 取代、需求提前退場','2028–2031','中高','大','hi','Norvik 工程師評估 DDR5；1B 是最後的 DDR4 世代','客戶設計導入（design-in）中 DDR5 比重'],
+ ['con','長約價格下限被要求重議','景氣下行時','中','中','mid','2023 年曾讓步；Norvik 退出條款未見','合約價 vs. 下限差距'],
+ ['con','錯過 AI 記憶體、鍵合人才流失','2027','中','中','mid','三位鍵合主管已接到邀約','研發團隊離職率；每年 30 億研發是否到位'],
+ ['con','股價被當成景氣循環股','持續','高','小','lo','Q3 財報後兩週跌 15%','本益比、法人評等'],
+ ['ind','長鑫擴產引發價格戰','2027–2030','中高','大','hi','上市募 579 億人民幣；2026 底月產能約 30 萬片；2030 產能加倍[4][35][34]','長鑫月產能、DDR4／DDR5 報價'],
+ ['ind','大廠 2028 新產能開出、價格回落','2028','中','大','mid','TrendForce：新廠 2027 下半年放量、2028 明顯產出[14]；但 HBM 占投片升至 30%[16]','三大廠新產能用途（HBM 或標準品）'],
+ ['ind','HBM 需求被「減量搭載」削弱','2027–2028','中','中','mid','GPU／ASIC 考慮減少 HBM 容量；長約加價格上限[19][21]','NVIDIA／雲端業者每顆晶片 HBM 容量'],
+ ['ind','雲端資本支出反轉','2027–2028','低中','極大','mid','部分雲端業者現金流已為負[14]','四大雲端業者資本支出指引'],
+];
+function drawRisk(f){
+  const rows=RISK.filter(r=>f==='all'||r[0]===f);
+  document.getElementById('riskTbl').innerHTML=`<tr><th>情境</th><th>預測事件</th><th>時間</th><th>可能性</th><th>衝擊</th><th>風險等級</th><th>依據</th><th>觀察指標</th></tr>`+
+   rows.map(r=>`<tr><td><span class="tag" style="background:${COL[r[0]]}">${r[0]==='pro'?'簽約':r[0]==='con'?'婉拒':'兩邊都會'}</span></td><td><b>${r[1]}</b></td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td><span class="tag t-${r[5]}">${RK[r[5]][0]}</span></td><td>${r[6]}</td><td>${r[7]}</td></tr>`).join('');
+}
+document.querySelectorAll('input[name=rf]').forEach(r=>r.addEventListener('change',()=>drawRisk(r.value)));
+drawRisk('all');
+
+/* ---------- refs ---------- */
+const REFS={1:'TrendForce，DRAM Industry Revenue Rises 59.5% QoQ in 2Q26，2026-09-07',2:'Counterpoint，Global DRAM and HBM Market Share: Quarterly，2026-09-02',3:'財報狗，南亞科 Q3 狂賺 876 億元、毛利率 85.7%，2026-10-13',4:"Tom's Hardware，CXMT Shanghai IPO，2026-07-27",5:'MoneyDJ／科技新報，DRAM 價格連 11 跌，2023-04-12',6:"Tom's Hardware，China memory makers flood the market with half-price memory，2025-02-18",7:"TrendForce News，NVIDIA's NVHBM Reshapes Base Die Strategies，2026-10-09",8:'TrendForce，Custom HBM Rises as Advanced Base Dies Elevate TSMC，2026-10-22',9:'科技新報，南亞科新廠 2027 下半年量產，2026-05-21',10:'TrendForce News，DDR4 Becomes Unexpected Cash Cow，2025-09-02',11:'The Korea Herald，Micron closes in on SK hynix（Counterpoint），2026-08-04',12:"IEEE Spectrum，Taiwan's DRAM Bailout，2009-01-13",13:'旺得富，南亞科 Q3 止 11 季虧，2025-10-13',14:'經濟日報，DRAM 缺口 2027 年再擴大（TrendForce），2026-07-30',15:'Counterpoint，Q3 2026 DRAM Super-Cycle Nears $200B，2026-11-05',16:'TrendForce（I-Connect007），HBM Contract Prices Set to Surge in 2027，2026-06-02',17:'TrendForce，HBM Market Bulletin，2026-06-23',18:'TechInsights，DRAM Market Update Q2 2026，2026-06-24',19:'TrendForce，2027 HBM Blended ASP +121% YoY，2026-09-29',20:'TrendForce，NVIDIA to Lower HBM Configurations for Rubin Ultra，2026-08-04',21:"The Korea Herald，HBM supercycle's paradox，2026-08-26",22:'Korea JoongAng Daily，How HBM split the paths of Samsung, AMD and SK hynix，2025-09-02',23:'KED Global，Samsung establishes HBM team，2024-03-29',24:'TrendForce News，Samsung losing HBM edge，2024-05-29',25:"The Korea Herald，Where CXMT's IPO money is going（SemiAnalysis），2026-07-27",26:"Reuters，Microsoft's next-gen AI chip delayed to 2026，2025-06-27",27:'TrendForce News，DDR4 Exit Timeline，2025-07-09',28:'TrendForce News，Memory Giants Map Their 2025-26 Exit Strategy，2026-01-19',29:'優分析，南亞科 Q3 營業利益 1,069 億元，2026-10-12',30:'科技新報，華邦電 Q3 毛利率 70.6%，2026-11-03',31:'股感，華邦電 2026Q3 法說會重點，2026-11-05',32:'聯合新聞網，南亞科明年資本支出 2,000 億，2026-07-11',33:'自由時報，南亞科預估 DRAM 缺貨到明年底，2026-05-21',34:'Counterpoint，Capital-Rich CXMT Eyes the Big Three，2026-07-15',35:'商業周刊／科技新報，南亞科 Q3 獲利創紀錄股價卻重挫，2026-10-25'};
+document.getElementById('refs').innerHTML=Object.entries(REFS).map(([k,v])=>`<li value="${k}">${v}</li>`).join('');
+</script>
+</body>
+</html>
