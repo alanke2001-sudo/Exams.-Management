@@ -1,2 +1,2 @@
 # Exams.-Management
-策略管理的備考
+訊號處理的備考
